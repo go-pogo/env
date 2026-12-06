@@ -6,6 +6,7 @@ package envtag
 
 import (
 	"reflect"
+	"slices"
 	"strings"
 
 	"github.com/go-pogo/errors"
@@ -19,6 +20,16 @@ const (
 type Error struct {
 	TagString   string
 	Unsupported []string
+}
+
+func (e *Error) Is(target error) bool {
+	//goland:noinspection GoTypeAssertionOnErrors
+	if t, ok := target.(*Error); !ok {
+		return false
+	} else {
+		return e == t || (e.TagString == t.TagString &&
+			slices.Compare(e.Unsupported, t.Unsupported) == 0)
+	}
 }
 
 func (e *Error) Error() string {

@@ -8,7 +8,6 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/go-pogo/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -49,7 +48,7 @@ func TestParseTag(t *testing.T) {
 			if tc.wantErr == nil {
 				assert.NoError(t, haveErr)
 			} else {
-				assert.Equal(t, tc.wantErr, errors.Unembed(haveErr))
+				assert.ErrorIs(t, haveErr, tc.wantErr)
 			}
 		})
 	}
