@@ -4,8 +4,8 @@ go 1.21
 
 require (
 	github.com/davecgh/go-spew v1.1.1
-	github.com/go-pogo/errors v0.13.0-rc1
-	github.com/go-pogo/rawconv v0.6.5
+	github.com/go-pogo/errors v0.13.0-rc2
+	github.com/go-pogo/rawconv v0.6.6
 	github.com/go-pogo/writing v0.2.1
 	github.com/stretchr/testify v1.12.1
 )
