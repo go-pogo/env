@@ -24,12 +24,10 @@ type Error struct {
 
 func (e *Error) Is(target error) bool {
 	//goland:noinspection GoTypeAssertionOnErrors
-	if t, ok := target.(*Error); !ok {
-		return false
-	} else {
-		return e == t || (e.TagString == t.TagString &&
-			slices.Compare(e.Unsupported, t.Unsupported) == 0)
-	}
+	t, ok := target.(*Error)
+	return ok && (e.TagString == t.TagString &&
+		slices.Compare(e.Unsupported, t.Unsupported) == 0)
+
 }
 
 func (e *Error) Error() string {
